@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="src/index.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="app-title">TaskFlow</h1>
+    </header>
+
+    <!-- Left column: Add task -->
+    <div class="card">
+      <h2 style="margin:0;">Add Task</h2>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskTitle">Title</label>
+          <input type="text" id="taskTitle" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="taskDescription">Description</label>
+          <textarea id="taskDescription" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Urgency</label>
+          <div class="urgency-selector">
+            <button type="button" class="urgency-btn urgent" data-level="urgent">Urgent</button>
+            <button type="button" class="urgency-btn medium active" data-level="medium">Medium</button>
+            <button type="button" class="urgency-btn non-urgent" data-level="non-urgent">Low</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-outline" style="width:100%;">Add Task</button>
+      </form>
+    </div>
+
+    <!-- Right column: Task list -->
+    <div class="card">
+      <div class="toolbar">
+        <div class="filter-options">
+          <button class="btn btn-outline active" data-filter="all">All</button>
+          <button class="btn btn-outline" data-filter="active">Active</button>
+          <button class="btn btn-outline" data-filter="completed">Completed</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search tasks...">
+          <i class="fa fa-search"></i>
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+  </div>
+
+  <script src="src/script.js">
+  
+</script>
+
+</body>
+</html>
